@@ -72,7 +72,7 @@ async def chat_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     """
     
     response = client.models.generate_content(
-        model="gemini-2.0-flash-exp", # Latest 2026 Preview
+        model="gemini-2.5-flash-preview-09-2025", # Latest 2026 Preview
         contents=prompt
     )
     
@@ -84,4 +84,5 @@ if __name__ == "__main__":
     bot = Application.builder().token(TELE_TOKEN).build()
     bot.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, chat_handler))
     print("Bot starting...")
+
     bot.run_polling()
